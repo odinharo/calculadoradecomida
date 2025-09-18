@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Solidaria - Cada Kilito Cuenta</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 {
+      text-align: center;
+    }
+    input[type="number"], button {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 5px;
+      border: 1px solid #ddd;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    .result {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Calculadora Solidaria</h1>
+    <p>Introduce el tipo de donación (alimentos o dinero) y calcula el impacto de tu ayuda.</p>
+
+    <!-- Formulario para ingresar datos -->
+    <label for="donation">Cantidad de donación (kg o dinero en pesos):</label>
+    <input type="number" id="donation" placeholder="Ingresa la cantidad" required>
+
+    <label for="type">Tipo de donación:</label>
+    <select id="type">
+      <option value="kg">Kilogramos de alimentos</option>
+      <option value="money">Dinero en pesos</option>
+    </select>
+
+    <button onclick="calculateImpact()">Calcular Impacto</button>
+
+    <!-- Resultado -->
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function calculateImpact() {
+      let donation = document.getElementById('donation').value;
+      let type = document.getElementById('type').value;
+      let resultText = "";
+
+      if (type === "kg") {
+        // Para 7.5 kg = 1 mes de alimentos para 1 persona
+        let months = donation / 7.5;
+        let people = 1; // Siempre 1 persona
+        resultText = `Con ${donation} kg de alimentos, ayudas a ${people} persona durante ${months.toFixed(2)} meses.`;
+      } else if (type === "money") {
+        // Suponiendo que 100 pesos ayudan a una familia por 2 días (puedes ajustar este valor)
+        let families = donation / 100;
+        let days = families * 2;
+        resultText = `Con $${donation} ayudas a ${families.toFixed(0)} familias durante ${days} días.`;
+      }
+
+      document.getElementById('result').innerHTML = resultText;
+    }
+  </script>
+
+</body>
+</html>
